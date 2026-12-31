@@ -9,19 +9,22 @@ if (!$entity->canEdit() || !Settings::hasIconSupport($entity, $icon_type)) {
 	return;
 }
 
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'guid',
 	'value' => $entity->guid,
 ]);
 
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'icon_type',
 	'value' => $icon_type,
 ]);
 
-echo elgg_view_input('icon', [
+echo elgg_view_field([
+	'#type' => 'icon',
 	'name' => 'icon',
-	'label' => elgg_echo('icons:file'),
+	'#label' => elgg_echo('icons:file'),
 	'icon_type' => $icon_type,
 	'entity' => $entity,
 ]);
